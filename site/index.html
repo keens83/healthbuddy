@@ -10,20 +10,13 @@
 <style>
 /* Layout: wide hero with the visitor's own clock beside the headline, then single-purpose bands down to the assessment form. */
 :root{
-  --bg:#FFFFFF; --surface:#F5F5F3; --sunk:#EAEAE7; --ink:#17181A; --muted:#5E6166; --line:#DFDFDB;
-  --teal:#1E2023; --teal-ink:#FFFFFF; --teal-soft:#EEEEEB; --marigold:#FF5A45; --marigold-soft:#FFE4DE;
-  --deep:#17181A; --deep-ink:#F5F5F3; --deep-muted:#A9ACB1; --warn:#B3261E;
+  --bg:#FFFFFF; --surface:#F7F6FD; --sunk:#ECEAF8; --ink:#1F1B3A; --muted:#625E7C; --line:#E0DDF0;
+  --teal:#6B5BD6; --teal-ink:#FFFFFF; --teal-soft:#E9E6FB; --marigold:#FF8552; --marigold-soft:#FFE9DC;
+  --deep:#ECEAFB; --deep-ink:#1F1B3A; --deep-muted:#5F5A80; --deep-line:#D3CFF0; --ok:#1E8A5A; --warn:#B3261E;
+  color-scheme:light; /* one light look on purpose: no dark theme */
   --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
   --body:"Figtree","Segoe UI",system-ui,sans-serif;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#121315; --surface:#1B1C1F; --sunk:#25272B; --ink:#F1F1EF; --muted:#A4A7AD; --line:#303237;
-  --teal:#F1F1EF; --teal-ink:#17181A; --teal-soft:#2A2C30; --marigold:#FF6B57; --marigold-soft:#40201B;
-  --deep:#2A2C31; --deep-ink:#F1F1EF; --deep-muted:#A4A7AD; --warn:#FF8A75; color-scheme:dark } }
-:root[data-theme="dark"]{
-  --bg:#121315; --surface:#1B1C1F; --sunk:#25272B; --ink:#F1F1EF; --muted:#A4A7AD; --line:#303237;
-  --teal:#F1F1EF; --teal-ink:#17181A; --teal-soft:#2A2C30; --marigold:#FF6B57; --marigold-soft:#40201B;
-  --deep:#2A2C31; --deep-ink:#F1F1EF; --deep-muted:#A4A7AD; --warn:#FF8A75; color-scheme:dark }
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -57,14 +50,14 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--marigol
 .hero-facts span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--marigold);margin-right:8px;vertical-align:middle}
 
 .clock{background:var(--deep);color:var(--deep-ink);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:16px}
-.clock .lab{color:var(--marigold)}
+.clock .lab{color:var(--teal)}
 .clock h3{font-size:1.3rem;font-weight:700}
 .clock table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .clock th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--deep-muted);text-align:left;font-weight:700;padding:0 0 8px}
-.clock td{padding:11px 0;border-top:1px solid rgba(234,243,239,.16);font-size:1.02rem}
+.clock td{padding:11px 0;border-top:1px solid var(--deep-line);font-size:1.02rem}
 .clock td:first-child{font-family:var(--display);font-weight:700;font-size:1.15rem}
 .clock td:last-child{text-align:right;font-size:.85rem}
-.ok{color:#8FE0C4;font-weight:700}
+.ok{color:var(--ok);font-weight:700}
 .no{color:var(--deep-muted)}
 .clock small{color:var(--deep-muted);font-size:.85rem}
 
@@ -86,7 +79,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--marigol
 .cur button[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px;margin-top:24px}
 .plan{border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg);min-width:0}
-.plan.top{background:var(--deep);color:var(--deep-ink);border-color:var(--deep)}
+.plan.top{background:var(--deep);color:var(--deep-ink);border:2px solid var(--teal)}
 .plan.top .muted{color:var(--deep-muted)}
 .plan .amt{font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1;font-variant-numeric:tabular-nums}
 .plan .amt small{font-family:var(--body);font-size:.9rem;font-weight:500}
@@ -104,9 +97,9 @@ summary{font-weight:700;cursor:pointer;font-size:1.05rem}
 details p{margin-top:8px;color:var(--muted);max-width:68ch}
 
 .formband{background:var(--deep);color:var(--deep-ink);padding-block:64px}
-.formband .lab{color:var(--marigold)}
+.formband .lab{color:var(--teal)}
 .formband .muted{color:var(--deep-muted)}
-form{background:var(--surface);color:var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:18px}
+form{background:var(--bg);color:var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:18px}
 fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-width:0}
 legend,label.l{font-weight:700;font-size:.95rem;padding:0;margin-bottom:2px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
