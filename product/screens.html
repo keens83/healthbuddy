@@ -1,0 +1,307 @@
+<title>Health Buddy Product Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column for the gist and flows, then a wall of phone screens, then the build plan as a table. */
+:root{
+  --bg:#F2F6F4; --surface:#FFFFFF; --sunk:#E6EEEA; --ink:#12211C; --muted:#55685F; --line:#D3DED8;
+  --teal:#0E5A5A; --teal-ink:#FFFFFF; --teal-soft:#D9ECE8; --marigold:#E39A0C; --marigold-soft:#FBEBC8;
+  --video:#0B1513; --video-ink:#EAF3EF;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1816; --surface:#16231F; --sunk:#1D2D29; --ink:#E6EEEA; --muted:#9DB0A8; --line:#2A3C37;
+  --teal:#5CC2B5; --teal-ink:#06201D; --teal-soft:#1D3B37; --marigold:#F2B441; --marigold-soft:#3D3115;
+  --video:#060C0B; --video-ink:#EAF3EF; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0E1816; --surface:#16231F; --sunk:#1D2D29; --ink:#E6EEEA; --muted:#9DB0A8; --line:#2A3C37;
+  --teal:#5CC2B5; --teal-ink:#06201D; --teal-soft:#1D3B37; --marigold:#F2B441; --marigold-soft:#3D3115;
+  --video:#060C0B; --video-ink:#EAF3EF; color-scheme:dark }
+
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-block:40px 72px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.6rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:500}
+p{margin:0}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:14px}
+section{display:flex;flex-direction:column;gap:20px}
+.note{font-size:.9rem;color:var(--muted);max-width:70ch}
+
+.gist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gist div{background:var(--surface);padding:18px 20px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.gist b{font-family:var(--display);font-size:1.02rem}
+.gist span{color:var(--muted);font-size:.95rem}
+
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:s}
+.flow li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.flow li::before{content:counter(s);font-family:var(--display);font-weight:700;color:var(--marigold);font-size:1.3rem;line-height:1}
+.flow b{font-size:.98rem}
+.flow span{font-size:.86rem;color:var(--muted)}
+
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.93rem}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+
+/* phone screens */
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:36px 24px;justify-items:center}
+figure{margin:0;display:flex;flex-direction:column;gap:12px;width:290px;max-width:100%}
+figcaption{font-size:.9rem;color:var(--muted)}
+figcaption b{display:block;color:var(--ink);font-family:var(--display);font-size:1rem}
+.phone{width:290px;max-width:100%;height:590px;border-radius:34px;background:var(--ink);padding:9px;box-sizing:border-box}
+.scr{height:100%;border-radius:26px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;font-size:12.5px;line-height:1.4}
+.top{padding:16px 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top b{font-family:var(--display);font-size:15px}
+.top small{color:var(--muted);font-size:11px}
+.pad{padding:4px 16px 14px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.big{font-family:var(--display);font-weight:700;font-size:23px;line-height:1.12;letter-spacing:-.01em}
+.sub{color:var(--muted)}
+.btn{display:block;text-align:center;background:var(--teal);color:var(--teal-ink);font-weight:700;border-radius:11px;padding:11px 10px;font-size:13px}
+.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal);padding:9.5px 10px}
+.btn.sm{padding:7px 12px;font-size:12px;display:inline-block}
+.push{margin-top:auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:11px 12px;display:flex;flex-direction:column;gap:5px}
+.card.on{border:1.5px solid var(--teal);background:var(--teal-soft)}
+.row{display:flex;align-items:center;gap:10px}
+.row>.g{flex:1;min-width:0}
+.between{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--marigold-soft);color:var(--ink);display:grid;place-items:center;font-weight:700;font-family:var(--display);flex:none}
+.av.t{background:var(--teal-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 10px;font-size:11.5px}
+.chip.on{background:var(--teal);color:var(--teal-ink);border-color:var(--teal);font-weight:600}
+.tag{display:inline-block;background:var(--marigold-soft);border-radius:6px;padding:2px 7px;font-size:10.5px;font-weight:700}
+.lab{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.field{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:var(--ink)}
+.field.tall{min-height:38px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--surface);text-align:center;font-size:10.5px;color:var(--muted);padding:9px 0 12px}
+.tabs .on{color:var(--teal);font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+.price{font-family:var(--display);font-weight:700;white-space:nowrap}
+.video{background:var(--video);color:var(--video-ink);flex:1;display:flex;flex-direction:column;padding:16px;gap:10px;position:relative}
+.stage{flex:1;border-radius:16px;background:linear-gradient(160deg,#1C4B46,#0E2A27);display:grid;place-items:center;position:relative}
+.stage .av{width:74px;height:74px;font-size:24px;background:#2C6B63;color:#EAF3EF}
+.self{position:absolute;right:10px;bottom:10px;width:64px;height:86px;border-radius:10px;background:#34423E;display:grid;place-items:center;font-size:10px;color:#C9D6D1}
+.ctl{display:flex;justify-content:center;gap:12px}
+.ctl span{width:40px;height:40px;border-radius:50%;background:#24332F;display:grid;place-items:center;font-size:10px;color:#EAF3EF}
+.ctl .end{background:#C2412D;width:58px;border-radius:20px;font-weight:700}
+.vnote{background:#F2B441;color:#1B1503;border-radius:9px;padding:7px 10px;font-weight:600;font-size:11.5px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:54px}
+.bars i{flex:1;background:var(--teal);border-radius:5px 5px 0 0;display:block}
+.bars i.dim{background:var(--line)}
+.barlab{display:flex;gap:8px;font-size:10px;color:var(--muted);text-align:center}
+.barlab span{flex:1}
+ul.plain{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:3px}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Product plan · sample screens</span>
+  <h1>Health Buddy</h1>
+  <p class="lede">Live yoga and mat Pilates with trainers in India, for Indians living abroad. This page shows what the product does, how a customer and a trainer move through it, what the screens look like, and the order to build it in.</p>
+</header>
+
+<section>
+  <h2>The gist</h2>
+  <div class="gist">
+    <div><b>What it is</b><span>A booking service. A customer abroad picks a trainer, books a 45 or 60 minute live video class, and pays per class or by monthly membership.</span></div>
+    <div><b>Who it is for</b><span>Indians in Singapore, the UAE and the US first, Europe later. Their parents in India as a gift plan.</span></div>
+    <div><b>What makes it different</b><span>A real trainer who corrects you live, the same one each week, with diet and Ayurvedic lifestyle guidance built on Indian home food.</span></div>
+    <div><b>Where trainers come from</b><span>Gym Armor, Gurgaon, for the pilot. Other gyms and independent trainers after the model is proven.</span></div>
+    <div><b>How it makes money</b><span>The customer pays in local currency. The trainer gets a fixed amount per class. Roughly 40 to 55% is left before marketing and overheads.</span></div>
+    <div><b>How it gets built</b><span>No app for the first 8 weeks: booking links, payment links and WhatsApp. Build the product only once customers renew.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Customer flow</h2>
+  <ol class="flow">
+    <li><b>Finds us</b><span>A friend's referral, a community group, or a short video.</span></li>
+    <li><b>Free assessment</b><span>Answers 5 questions, picks a time, meets a trainer for 20 minutes.</span></li>
+    <li><b>Gets a routine</b><span>Trainer recommends classes per week and a plan that fits.</span></li>
+    <li><b>Buys Starter</b><span>$19 for 4 group classes in 2 weeks.</span></li>
+    <li><b>Books classes</b><span>Slots shown in the customer's own time zone.</span></li>
+    <li><b>Joins live</b><span>One tap from a WhatsApp reminder or the app.</span></li>
+    <li><b>Takes a membership</b><span>Offered by the trainer on class 3 of the Starter.</span></li>
+    <li><b>Stays</b><span>Monthly progress note, food plan, referral reward.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Trainer flow</h2>
+  <ol class="flow">
+    <li><b>Joins</b><span>Certificates checked, mock class audited, profile and intro video made.</span></li>
+    <li><b>Sets hours</b><span>Weekly availability in India time, inside the two shifts.</span></li>
+    <li><b>Gets booked</b><span>Bookings land in the day view and on WhatsApp.</span></li>
+    <li><b>Reads client notes</b><span>Goals, injuries and last class note before starting.</span></li>
+    <li><b>Takes the class</b><span>Starts the video from the day view.</span></li>
+    <li><b>Writes a note</b><span>Two lines after class; customer sees it.</span></li>
+    <li><b>Gets paid</b><span>Weekly, per class taken, in rupees.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Product flow: what happens behind one booking</h2>
+  <div class="tablebox"><table>
+    <thead><tr><th>Step</th><th>Customer sees</th><th>The system does</th><th>Trainer sees</th></tr></thead>
+    <tbody>
+      <tr><td>Assessment</td><td>Short form, then a time picker</td><td>Stores goals, time zone, language and health notes; matches trainers who fit</td><td>New assessment in the day view</td></tr>
+      <tr><td>Booking</td><td>Free slots in local time</td><td>Converts to India time, holds the slot, blocks double booking</td><td>Slot filled, client notes attached</td></tr>
+      <tr><td>Payment</td><td>Price in local currency, card or wallet</td><td>Charges through the payment provider, starts or renews the membership, counts classes used</td><td>Nothing</td></tr>
+      <tr><td>Reminders</td><td>WhatsApp 12 hours and 1 hour before</td><td>Sends reminders with the join link to both sides</td><td>Same reminders in India time</td></tr>
+      <tr><td>Class</td><td>Join button, live video</td><td>Opens the video room, records attendance and length</td><td>Start button, client notes on screen</td></tr>
+      <tr><td>After class</td><td>Trainer's note, rating prompt</td><td>Saves note and rating, updates progress, flags a missed week</td><td>Note form, then next class</td></tr>
+      <tr><td>Money out</td><td>Receipt by email</td><td>Adds the class to the trainer's weekly payout; applies the late-cancel rule</td><td>Earnings for the day and month</td></tr>
+      <tr><td>Changes</td><td>Reschedule free until 12 hours before</td><td>Frees the slot, offers a substitute if the trainer is away</td><td>Updated day view</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Screens</h2>
+  <p class="note">Mock-ups of the product to be built, not a working app. Names, times and amounts are examples; prices follow the pricing plan. Example customer is in New York in January, so 7:00 am there is 5:30 pm in India.</p>
+  <div class="wall">
+
+  <figure><div class="phone" id="s1"><div class="scr">
+    <div class="top"><b>Health Buddy</b><small>Log in</small></div>
+    <div class="pad">
+      <span class="tag" style="align-self:flex-start">Trainers from Gym Armor, Gurgaon</span>
+      <div class="big">Your yoga and Pilates trainer from India, live at home.</div>
+      <div class="sub">45 or 60 minute classes, with food guidance built around Indian home cooking.</div>
+      <div class="card"><div class="between"><span>Group class, up to 8 people</span><span class="price">from $10</span></div></div>
+      <div class="card"><div class="between"><span>Private class</span><span class="price">from $25</span></div></div>
+      <div class="card"><div class="between"><span>Classes in</span><b>English or Hindi</b></div></div>
+      <div class="btn push">Book a free 20 minute assessment</div>
+      <div class="btn ghost">See the trainers</div>
+    </div>
+  </div></div><figcaption><b>1. Home</b>One clear action: the free assessment.</figcaption></figure>
+
+  <figure><div class="phone" id="s2"><div class="scr">
+    <div class="top"><b>About you</b><small>Step 1 of 2</small></div>
+    <div class="pad">
+      <span class="lab">What do you want help with?</span>
+      <div class="chips"><span class="chip on">Back and neck</span><span class="chip">Weight</span><span class="chip">Flexibility</span><span class="chip">Stress</span><span class="chip">Pregnancy</span></div>
+      <span class="lab">Where do you live?</span>
+      <div class="field">New York, US (Eastern time)</div>
+      <span class="lab">Best time for class</span>
+      <div class="chips"><span class="chip on">Before work</span><span class="chip">Lunch</span><span class="chip">Evening</span></div>
+      <span class="lab">Language</span>
+      <div class="chips"><span class="chip on">English</span><span class="chip">Hindi</span></div>
+      <span class="lab">Any injury or health condition?</span>
+      <div class="field tall">Lower back pain since 2024</div>
+      <div class="btn push">Pick a time</div>
+    </div>
+  </div></div><figcaption><b>2. Assessment</b>Five questions. The time zone drives every time shown afterwards.</figcaption></figure>
+
+  <figure><div class="phone" id="s3"><div class="scr">
+    <div class="top"><b>Trainers for you</b><small>3 match</small></div>
+    <div class="pad">
+      <div class="chips"><span class="chip on">All</span><span class="chip">Yoga</span><span class="chip">Mat Pilates</span><span class="chip">Diet</span></div>
+      <div class="card"><div class="row"><span class="av">AS</span><div class="g"><b>Ananya Sharma</b><div class="sub">Mat Pilates · 8 years</div></div><span class="tag">4.9</span></div><div class="sub">English, Hindi · Back care, posture</div><div class="between"><span>Next free: <b>Tue 7:00 am</b></span><span class="btn sm">View</span></div></div>
+      <div class="card"><div class="row"><span class="av t">RV</span><div class="g"><b>Rohit Verma</b><div class="sub">Hatha yoga · 11 years</div></div><span class="tag">4.8</span></div><div class="sub">Hindi, English · Flexibility, breath work</div><div class="between"><span>Next free: <b>Tue 6:15 am</b></span><span class="btn sm">View</span></div></div>
+      <div class="card"><div class="row"><span class="av">KN</span><div class="g"><b>Kavya Nair</b><div class="sub">Nutritionist · 6 years</div></div><span class="tag">4.9</span></div><div class="sub">English, Hindi, Malayalam · Indian home food plans</div><div class="between"><span>Next free: <b>Wed 7:30 am</b></span><span class="btn sm">View</span></div></div>
+    </div>
+  </div></div><figcaption><b>3. Trainers</b>Matched to the goal and language, sorted by the next free slot.</figcaption></figure>
+
+  <figure><div class="phone" id="s4"><div class="scr">
+    <div class="top"><b>‹ Ananya Sharma</b><small>4.9 · 212 classes</small></div>
+    <div class="pad">
+      <div class="row"><span class="av">AS</span><div class="g"><b>Mat Pilates · 8 years</b><div class="sub">Certified Pilates instructor · Gym Armor</div></div></div>
+      <div class="card" style="background:var(--sunk)"><div class="between"><span>▶ Meet Ananya</span><span class="sub num">0:30</span></div></div>
+      <span class="lab">Times shown in New York time</span>
+      <div class="chips"><span class="chip on">Tue 5 Jan</span><span class="chip">Wed 6</span><span class="chip">Thu 7</span><span class="chip">Fri 8</span></div>
+      <div class="chips num"><span class="chip">6:15 am</span><span class="chip on">7:00 am</span><span class="chip">7:45 am</span><span class="chip">6:30 pm</span><span class="chip">7:15 pm</span></div>
+      <span class="lab">Length</span>
+      <div class="chips"><span class="chip on">45 min</span><span class="chip">60 min</span></div>
+      <div class="btn push">Book Tue 5 Jan, 7:00 am</div>
+    </div>
+  </div></div><figcaption><b>4. Trainer and time</b>Profile, intro video and free slots in the customer's own time.</figcaption></figure>
+
+  <figure><div class="phone" id="s5"><div class="scr">
+    <div class="top"><b>‹ Choose a plan</b><small>Prices in US$</small></div>
+    <div class="pad">
+      <div class="card"><div class="between"><b>Starter</b><span class="price">$19</span></div><div class="sub">4 group classes in 2 weeks. Once per person.</div></div>
+      <div class="card on"><div class="between"><b>Buddy Plus <span class="tag">Recommended</span></b><span class="price">$149/mo</span></div><div class="sub">4 private + unlimited group + monthly diet and Ayurvedic lifestyle consult</div></div>
+      <div class="card"><div class="between"><b>Group 8</b><span class="price">$55/mo</span></div><div class="sub">8 group classes a month</div></div>
+      <div class="card"><div class="between"><b>One private class</b><span class="price">$25</span></div></div>
+      <div class="between num"><span>Founding member, 20% off</span><span>−$29.80</span></div>
+      <div class="between num"><b>Today</b><b class="price">$119.20</b></div>
+      <div class="btn push">Pay $119.20</div>
+      <div class="sub" style="text-align:center;font-size:11px">Cancel any time. Unused part refunded in the first 7 days.</div>
+    </div>
+  </div></div><figcaption><b>5. Plan and payment</b>Per class or membership, charged in local currency.</figcaption></figure>
+
+  <figure><div class="phone" id="s6"><div class="scr">
+    <div class="top"><b>Hello, Meera</b><small>Buddy Plus</small></div>
+    <div class="pad">
+      <span class="lab">Next class</span>
+      <div class="card on"><b>Tue 5 Jan · 7:00 am</b><div>Private Pilates with Ananya · 45 min</div><div class="row"><span class="btn sm">Join class</span><span class="sub">opens 10 min before</span></div><div class="sub">Reschedule free until Mon 7:00 pm</div></div>
+      <span class="lab">Later this week</span>
+      <div class="card"><div class="between"><b>Thu 7 Jan · 7:00 am</b><span class="tag">6 of 8 places</span></div><div class="sub">Group yoga with Rohit · 45 min</div></div>
+      <div class="card"><div class="between"><b>Sat 9 Jan · 9:00 am</b></div><div class="sub">Diet consult with Kavya · 30 min</div></div>
+      <div class="card" style="background:var(--sunk)"><div class="between"><span>Private classes used</span><b class="num">1 of 4</b></div><div class="between"><span>Group classes this month</span><b class="num">3</b></div></div>
+    </div>
+    <div class="tabs"><span class="on">Classes</span><span>Book</span><span>Plan</span><span>Progress</span></div>
+  </div></div><figcaption><b>6. My classes</b>What is next, how to join, and what the plan has left.</figcaption></figure>
+
+  <figure><div class="phone" id="s7"><div class="scr">
+    <div class="video">
+      <div class="between"><b>Private Pilates · Ananya</b><span class="num">22:14 / 45:00</span></div>
+      <div class="stage"><span class="av">AS</span><span class="self">You</span></div>
+      <div class="vnote">Now: Bridge, 3 sets of 10. Keep your ribs down.</div>
+      <div class="ctl"><span>Mic</span><span>Cam</span><span>Flip</span><span class="end">End</span></div>
+    </div>
+  </div></div><figcaption><b>7. Live class</b>Video inside the product, with the current exercise and the trainer's cue.</figcaption></figure>
+
+  <figure><div class="phone" id="s8"><div class="scr">
+    <div class="top"><b>Progress</b><small>Week 3</small></div>
+    <div class="pad">
+      <div class="card"><div class="between"><span>Classes attended</span><b class="num">8 of 9</b></div>
+        <div class="bars"><i style="height:66%"></i><i style="height:100%"></i><i style="height:100%"></i><i class="dim" style="height:20%"></i></div>
+        <div class="barlab"><span>Wk 1 · 2</span><span>Wk 2 · 3</span><span>Wk 3 · 3</span><span>Wk 4</span></div></div>
+      <div class="card"><span class="lab">Ananya's note, 19 Jan</span><div>Bridge hold is up from 20 to 45 seconds. Back pain on waking: 6 of 10 down to 3.</div></div>
+      <div class="card"><span class="lab">Food and routine this month · Kavya</span>
+        <ul class="plain"><li>Breakfast: moong chilla with curd</li><li>Lunch: salad first, then 2 roti, dal, sabzi</li><li>Dinner by 7:30 pm</li><li>Warm water on waking, 10 minute walk after meals</li></ul></div>
+      <div class="sub" style="font-size:10.5px">Lifestyle guidance, not medical advice.</div>
+    </div>
+    <div class="tabs"><span>Classes</span><span>Book</span><span>Plan</span><span class="on">Progress</span></div>
+  </div></div><figcaption><b>8. Progress and food plan</b>Attendance, the trainer's monthly note, and the diet and lifestyle plan.</figcaption></figure>
+
+  <figure><div class="phone" id="s9"><div class="scr">
+    <div class="top"><b>Tue 5 Jan</b><small>India time · Trainer</small></div>
+    <div class="pad">
+      <div class="card on"><div class="between"><b class="num">5:30 pm · Private Pilates</b><span class="btn sm">Start</span></div><div>Meera K. · New York, 7:00 am</div><div class="sub">Lower back pain. Avoid deep forward folds. Last class: bridge 3 × 10.</div></div>
+      <div class="card"><div class="between"><b class="num">6:30 pm · Group yoga</b><span class="tag">6 booked</span></div><div class="sub">45 min · mixed level</div></div>
+      <div class="card"><div class="between"><b class="num">7:30 pm · Private Pilates</b></div><div class="sub">Arjun P. · Seattle, 6:00 am</div></div>
+      <div class="card"><div class="between"><b class="num">8:30 pm · Private Pilates</b></div><div class="sub">Sana R. · Dubai, 7:00 pm</div></div>
+      <div class="card" style="background:var(--sunk)"><div class="between"><span>Today</span><b class="num">₹4,200</b></div><div class="between"><span>This month so far</span><b class="num">₹12,900</b></div></div>
+    </div>
+    <div class="tabs"><span class="on">Today</span><span>Hours</span><span>Clients</span><span>Earnings</span></div>
+  </div></div><figcaption><b>9. Trainer's day</b>The evening shift in India time, client notes, and earnings.</figcaption></figure>
+
+  </div>
+</section>
+
+<section>
+  <h2>Build plan</h2>
+  <div class="tablebox"><table>
+    <thead><tr><th>Stage</th><th>When</th><th>What gets built</th><th>Move on when</th></tr></thead>
+    <tbody>
+      <tr><td>0. Pilot, no app</td><td>Weeks 1 to 8</td><td>Landing page, booking links, payment links, Zoom or Meet, WhatsApp reminders, a shared sheet for classes and payouts</td><td>50 paying customers; 60% renew for month 2</td></tr>
+      <tr><td>1. First product</td><td>Weeks 9 to 16</td><td>Screens 1 to 6, 8 and 9 as a mobile website: accounts, assessment, trainer profiles, booking across time zones, memberships and payments, reminders, trainer day view, a simple admin page</td><td>All bookings and payments run through it; under 5% need manual fixing</td></tr>
+      <tr><td>2. Better classes</td><td>Months 5 to 7</td><td>Video inside the product (screen 7), group class waitlists, progress and food plan, referrals, parents plan, household add-on, automatic trainer payouts</td><td>300 paying customers; group classes average 5 or more</td></tr>
+      <tr><td>3. Open up</td><td>Months 8 to 12</td><td>Phone apps, self sign-up for other gyms and independent trainers with vetting, ratings and quality scores, company group bookings, Europe</td><td>Decided from stage 2 results</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The full plan, with features per stage, suggested tools, team and open decisions, is in <b>product-development-plan.md</b> in the healthbuddy repository.</p>
+</section>
+</div>

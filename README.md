@@ -16,6 +16,8 @@ first trainers come from Gym Armor in Gurgaon.
 
 - [marketing-plan.md](marketing-plan.md): who we sell to, the message,
   channels, and a 90 day launch.
+- [product-development-plan.md](product-development-plan.md): the gist, customer and
+  trainer flows, screens, and build stages.
 - [pricing-plan.md](pricing-plan.md): prices by country, memberships,
   trainer pay and what is left per sale.
 
