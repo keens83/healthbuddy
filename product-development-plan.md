@@ -102,84 +102,202 @@ amounts are examples. The example customer is in New York in January, so
 Not drawn yet: the admin page (all bookings, trainer roster, payouts,
 refunds, substitutions) and the group class view.
 
-## Build stages
+## Phase plans: phase 0 to the final phase
 
-### Stage 0: pilot with no app (weeks 1 to 8)
+Five phases. Each one has a gate: the next phase starts only when the
+gate is met. Customer targets from phase 2 onward are aims, not
+forecasts. Costs are rough estimates in rupees to be replaced with real
+quotes; they exclude trainer pay, which is covered by class revenue.
 
-Purpose: find out whether people pay and renew before spending on
+| Phase | When | In one line | Paying customers at the end | Trainers |
+|---|---|---|---|---|
+| 0. Pilot | Weeks 1 to 8 | Prove people pay and renew, with no app | 50 | 4 to 6 |
+| 1. First product | Weeks 9 to 16 | Replace the manual tools with a mobile website | 150 | 8 to 10 |
+| 2. Better classes | Months 5 to 7 | Make the class and the habit better; add plans | 300 | 15 to 20 |
+| 3. Open up | Months 8 to 12 | Phone apps, more gyms, companies, Europe | 1,000 | 50 to 60 |
+| 4. Scale (final) | Year 2 | More class types, more markets, own trainer programme | Set at the end of phase 3 | Set at the end of phase 3 |
+
+Trainer numbers assume about one trainer for every 15 to 20 paying
+customers. The pilot will give the real figure.
+
+### Phase 0: pilot with no app (weeks 1 to 8)
+
+**Goal.** Find out whether people pay and renew before spending on
 software.
 
-- One-page website with the free assessment button.
-- Booking through Cal.com or Calendly, one calendar per trainer, time
-  zones handled by the tool.
-- Payment links from the chosen provider, memberships as recurring links.
-- Classes on Zoom or Google Meet.
-- WhatsApp Business for reminders and support, sent by a person.
-- One shared sheet: customers, classes taken, classes left, trainer
-  payouts.
+| Week | Work |
+|---|---|
+| 1 | Sign the Gym Armor agreement and name the trainers free in both shifts. Decide the legal entity and payment provider. Get a WhatsApp Business number and a domain. |
+| 2 | Audit each trainer with a mock class. Make profiles and 30 second intro videos. Set up booking calendars, payment links and the shared sheet. Put the landing page live. Prepare the health questionnaire and waiver. Film the first 12 short videos. |
+| 3 to 4 | Reach personal networks and Gym Armor members' families abroad. Run free assessments. Sell the first Starters. |
+| 5 to 6 | Community groups and free weekend community classes. Switch on referrals. Start small paid adverts. Open a group slot only when 4 people commit. Test a $30 private class in the US. |
+| 7 | Trainers offer memberships on class 3 of each Starter. Follow up every trial that did not buy. |
+| 8 | Review against the gate. Speak to every customer who left. Decide: go on, adjust and repeat, or stop. |
 
-Move on when: 50 paying customers and 60% renew for a second month.
+**What runs it.** Landing page, Cal.com or Calendly (one calendar per
+trainer), payment links, Zoom or Google Meet, WhatsApp sent by a person,
+one shared sheet for customers, classes used and trainer payouts.
 
-### Stage 1: first product (weeks 9 to 16)
+**People.** Owner, one operations person on WhatsApp, 4 to 6 trainers,
+one nutritionist on call. No developer.
 
-A mobile website, not a phone app. Screens 1 to 6, 8 and 9.
+**Rough cost.** About ₹3.5 lakh for marketing, trials and tools over the
+first 90 days (see the marketing plan), plus the operations person.
+
+**Gate.** 50 paying customers, at least 40% of trials pay, and at least
+60% renew for a second month. Renewal can only be measured on customers
+who joined by week 4, so that group needs to be at least 15 people.
+
+**Main risks.** Trainers not free in the two shifts; group classes
+running below 3 people; payments failing because the entity or provider
+is not ready.
+
+### Phase 1: first product (weeks 9 to 16)
+
+**Goal.** Every booking and payment runs through our own product, so the
+service can grow past what one person on WhatsApp can handle.
+
+| Week | Work |
+|---|---|
+| 9 to 10 | Final screen designs. Decide how customers, plans, classes and payouts are stored. Connect the payment provider in test mode. |
+| 11 to 13 | Build accounts, the assessment form, trainer profiles, booking across time zones, memberships, class packs and single classes. |
+| 14 | Automatic WhatsApp and email reminders. Trainer day view, weekly hours and class notes. Admin page. |
+| 15 | Trial with all trainers and 10 friendly customers. Fix what breaks. |
+| 16 | Move every customer and membership across. Retire the shared sheet. |
+
+**What gets built.** A mobile website, not a phone app. Screens 1 to 6,
+8 and 9. Video stays on Zoom or Meet, opened from the Join button.
 
 - Accounts with email or phone sign-in.
 - Assessment form and trainer matching.
 - Trainer profiles with intro video, certificates, languages, ratings.
 - Booking across time zones, including daylight saving changes.
-- Memberships, class packs and single classes; class counting; pause,
+- Memberships, class packs, single classes; class counting; pause,
   cancel and refund rules.
-- Automatic WhatsApp and email reminders with the join link.
 - Trainer day view, weekly hours, class notes.
 - Admin page: bookings, roster, substitutions, refunds, payout report.
-- Video still on Zoom or Meet, opened from the Join button.
 
-Move on when: every booking and payment runs through it and fewer than
-5% need fixing by hand.
+**Meanwhile.** Classes carry on with the phase 0 tools until week 16.
+Marketing keeps the channels that worked and adds the first creator
+partnerships. 3 to 4 more trainers are audited and added.
 
-### Stage 2: better classes (months 5 to 7)
+**People.** One full-stack developer and a part-time designer for about
+8 weeks; the operations person; 8 to 10 trainers.
 
-- Video inside the product (screen 7), with attendance recorded.
-- Group classes: caps, waitlists, minimum of 4 to run.
-- Progress page and the monthly diet and lifestyle plan.
-- Referral codes, household add-on, parents plan in rupees.
-- Automatic weekly trainer payouts.
-- Ratings after each class and a quality score per trainer.
+**Rough cost.** ₹4 to 8 lakh for design and build if contracted in
+India. Get two quotes before committing.
 
-Move on when: 300 paying customers and group classes average 5 or more.
+**Gate.** All bookings and payments run through the product, fewer than
+5% need fixing by hand, and 150 paying customers.
 
-### Stage 3: open up (months 8 to 12)
+**Main risks.** Time zone and daylight saving mistakes; renewals failing
+silently; moving existing members across without double charging.
 
-- Phone apps for customers and trainers.
-- Other gyms and independent trainers can apply; vetting stays manual.
-- Company group bookings and invoices.
-- Europe: euro and pound prices, data handling under GDPR.
-- Recorded class library for members, if they ask for it.
+### Phase 2: better classes (months 5 to 7)
 
-Scope to be decided from stage 2 results.
+**Goal.** Raise how long customers stay and how much each one buys, and
+remove the remaining manual work.
+
+| Month | Work |
+|---|---|
+| 5 | Video inside the product (screen 7) with attendance recorded. Group classes with caps, waitlists and a minimum of 4 to run. |
+| 6 | Progress page and the monthly diet and lifestyle plan. Rating after each class and a quality score per trainer. Referral codes. |
+| 7 | Parents plan charged in rupees. Household add-on. Automatic weekly trainer payouts. Trial of morning and lunchtime classes for Europe. |
+
+**Operations.** Appoint a head trainer responsible for quality and for
+auditing new trainers. Add a second nutritionist. Start a waiting list of
+trainers from outside Gym Armor, still vetted by hand.
+
+**People.** The developer continues, with a second developer and a
+part-time tester; two operations people covering both shifts; 15 to 20
+trainers.
+
+**Rough cost.** ₹2 to 4 lakh a month for the product team.
+
+**Gate.** 300 paying customers, group classes averaging 5 or more, and
+fewer than 10% of members cancelling in a month.
+
+**Main risks.** Video quality from India; trainers and customers
+arranging classes directly; quality slipping as trainers are added.
+
+### Phase 3: open up (months 8 to 12)
+
+**Goal.** Grow beyond one gym and beyond individual customers.
+
+| Months | Work |
+|---|---|
+| 8 to 9 | Phone apps for customers and trainers. Application and vetting flow for other gyms and independent trainers. |
+| 10 | Company group bookings with invoices. Start selling to Indian employee networks. |
+| 11 | Europe launch: euro and pound prices, morning and lunchtime timetable, data handling under GDPR. |
+| 12 | Recorded class library for members, if they have asked for it. Review the year and set phase 4. |
+
+**Operations.** Sign 2 or more further gyms on the same terms as Gym
+Armor. A support person in a time zone that covers US evenings. Written
+standards for trainers: camera set-up, punctuality, class notes, what
+they may and may not say about health.
+
+**People.** A mobile developer added; a part-time person for company
+sales; 50 to 60 trainers.
+
+**Rough cost.** ₹4 to 7 lakh a month for product and operations staff.
+This is the point to decide between growing on revenue and raising
+outside money.
+
+**Gate.** 1,000 paying customers, at least 3 gyms supplying trainers,
+ratings holding at the phase 2 level, and the business covering its
+monthly costs.
+
+**Main risks.** Quality control across gyms; app store approval delays;
+legal and tax obligations in each new market.
+
+### Phase 4: scale (year 2, the final phase)
+
+A direction to confirm at the end of phase 3, not a commitment.
+
+**Goal.** Become the default way for Indians abroad to train with an
+Indian trainer, and widen what a member can do.
+
+- **More class types.** Strength at home, meditation and breath work,
+  prenatal and postnatal, seniors. Each new type needs its own trainer
+  qualification and health screening.
+- **Own trainer programme.** A short paid course and certificate on
+  teaching over video, so supply does not depend on what gyms provide.
+- **Trainers from more Indian cities**, to widen the hours covered and
+  the languages offered (Tamil, Telugu, Gujarati, Marathi, Bengali,
+  Punjabi).
+- **More markets.** Canada, Australia and the wider Gulf, each with
+  local currency and a timetable that fits.
+- **Company wellness contracts** sold by the year.
+- **Local entities** in the largest markets for payments, tax and trust.
+- **Beyond the Indian community**, if demand shows up: the same trainers
+  for anyone who wants yoga from India.
+
+**What decides the order.** Which class types members ask for, which
+markets the waiting list comes from, and what company buyers will pay
+for.
 
 ## Suggested tools
 
 Recommendations to confirm with whoever builds it.
 
-| Need | Stage 0 | From stage 1 |
+| Need | Phase 0 | From phase 1 |
 |---|---|---|
 | Website and product | Simple site builder | Next.js web app, PostgreSQL database |
 | Booking | Cal.com or Calendly | Own booking logic, calendar sync kept |
 | Payments | Payment links | Stripe (needs a US or Singapore entity) or Razorpay international |
-| Video | Zoom or Google Meet | Same, then an embedded video service in stage 2 |
+| Video | Zoom or Google Meet | Same, then an embedded video service in phase 2 |
 | Messages | WhatsApp Business app | WhatsApp Business API through a provider, plus email |
 | Records | Shared sheet | Admin page |
 
 ## People needed
 
-| Stage | People |
+| Phase | People |
 |---|---|
 | 0 | Owner, one operations person on WhatsApp, 4 to 6 trainers. No developer. |
 | 1 | One full-stack developer, one part-time designer, for about 8 weeks. |
 | 2 | Same developer plus a second, part-time tester. |
-| 3 | Mobile developer added. |
+| 3 | Mobile developer and a part-time company sales person added. |
+| 4 | Set at the end of phase 3. |
 
 ## What to measure
 
@@ -193,9 +311,9 @@ Recommendations to confirm with whoever builds it.
 ## Decisions for the owner
 
 1. **Website or phone app first.** Recommended: mobile website through
-   stage 2. It is faster to build, needs no app store approval, and
+   phase 2. It is faster to build, needs no app store approval, and
    customers arrive from WhatsApp links anyway.
-2. **Build in-house or hire an agency** for stage 1.
+2. **Build in-house or hire an agency** for phase 1.
 3. **Payment provider**, which depends on the legal entity (see README).
 4. **Whether trainers can be booked by name** or only by class type.
    Recommended: by name. It is the reason people stay, even though it
